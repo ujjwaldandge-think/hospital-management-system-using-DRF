@@ -2,9 +2,9 @@ from rest_framework.decorators import api_view,permission_classes
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny,IsAuthenticated
-from core.serializers import UserSerializer,HospitalSerializers,DepartmentSerializer,DoctorSerializers,PatientSerializers
+from core.serializers import UserSerializer,HospitalSerializers,DepartmentSerializer,DoctorSerializers,PatientSerializers,AppointmentSerializer
 from rest_framework import viewsets
-from .models import Hospital,Department,Doctor,Patient
+from .models import Hospital,Department,Doctor,Patient,Appointment
 from core.permissions import IsAdminOrDoctorSelfEdit,IsAdminOrReadOnly , get_role
 from django.contrib.auth import authenticate
 from rest_framework.views import APIView
@@ -68,12 +68,14 @@ def logout_view(request):
     
 
 class HospitalViewset(viewsets.ModelViewSet):
+    permission_classes = [IsAdminOrReadOnly]
     queryset = Hospital.objects.all()
     serializer_class = HospitalSerializers
 
 
 
 class DepartmentViewset(viewsets.ModelViewSet):
+    permission_classes = [IsAdminOrReadOnly]
     queryset = Department.objects.select_related('hospital')
     serializer_class = DepartmentSerializer
     
@@ -112,3 +114,7 @@ class PatientViewset(viewsets.ModelViewSet):
             return Patient.objects.filter(user=user)
         
         return Patient.objects.none()
+
+class AppointmentViewset(viewsets.ModelViewSet):
+    queryset = Appointment.objects.all()
+    serializer_class  = AppointmentSerializer

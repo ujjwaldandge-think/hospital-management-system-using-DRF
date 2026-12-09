@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
-from .models import Profile,Hospital,Department,Doctor,Patient
+from .models import Profile,Hospital,Department,Doctor,Patient,Appointment
 from django.db import transaction
 from django.contrib.auth.models import User
 from rest_framework import serializers
@@ -58,4 +58,16 @@ class PatientSerializers(serializers.ModelSerializer):
     class Meta:
         model = Patient
         fields = ['id','user','full_name','email','phone','date_of_birth','gender','address']
-        read_only_fields = ['user']
+        
+        
+class AppointmentSerializer(serializers.ModelSerializer):
+    
+    hospital_name = serializers.CharField(source='department.hospital.name', read_only=True)
+    department_name = serializers.CharField(source='department.name', read_only=True)
+    doctor_name = serializers.CharField(source='doctor.full_name', read_only=True)
+
+    class Meta:
+        model = Appointment
+        fields = ['id', 'patient', 'doctor', 'doctor_name',
+                  'department', 'department_name', 'hospital_name',
+                  'appointment_date', 'appointment_time', 'reason', 'status']

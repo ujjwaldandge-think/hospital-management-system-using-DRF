@@ -31,3 +31,14 @@ class IsAdminOrDoctorSelfEdit(BasePermission):
             return request.method in SAFE_METHODS or request.method in ('PUT','PATCH')
         
         return role == "patient" and request.method in SAFE_METHODS
+    
+
+class IsAdminOrSelfUpdate(BasePermission):
+    """Admin: sab. Doctor/Patient: read + PUT/PATCH (sirf apni row, queryset filter se)."""
+    def has_permission(self, request, view):
+        role = get_role(request.user)
+        if role == 'admin':
+            return True
+        if role in ('doctor', 'patient'):
+            return request.method in SAFE_METHODS or request.method in ('PUT', 'PATCH')
+        return False

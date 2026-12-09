@@ -122,6 +122,6 @@ MAILERS = {
 
 SPECTACULAR_SETTINGS = {
     'TITLE': 'Hospital Management API',
-    'DESCRIPTION': 'Hospitals, departments, doctors, patients aur appointments ki API',
+    'DESCRIPTION': 'Hospitals, departments, doctors, patients  appointments  API',
     'VERSION': '1.0.0',
-}
+}   

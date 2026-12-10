@@ -39,7 +39,7 @@ class LoginView(APIView):
 
 
 class ProfileCreationView(viewsets.ModelViewSet):
-    permission_classes = [IsAdminOrReadOnly]
+    permission_classes = [IsAdmin]
     queryset = Profile.objects.all()
     serializer_class = ProfileSerializer
     
@@ -106,10 +106,12 @@ class DoctorViewset(viewsets.ModelViewSet):
         return Doctor.objects.none()
 
 class PatientViewset(viewsets.ModelViewSet):
+    
     serializer_class = PatientSerializers
     permission_classes = [IsAdminOrReadOnly]
     
     def get_queryset(self):
+        
         user = self.request.user
         role = get_role(user)
         
@@ -125,3 +127,23 @@ class PatientViewset(viewsets.ModelViewSet):
 class AppointmentViewset(viewsets.ModelViewSet):
     queryset = Appointment.objects.all()
     serializer_class  = AppointmentSerializer
+    
+    
+    def get_queryset(self):
+        user = self.request.user
+        role = get_role(user)
+
+        if role == 'admin':
+            return Appointment.objects.all()
+
+        if role == 'doctor':
+            return Appointment.objects.filter(
+                doctor=user.doctor_profile
+            )
+
+        if role == 'patient':
+            return Appointment.objects.filter(
+                patient=user.patient_profile
+            )
+
+        return Appointment.objects.none()

@@ -41,14 +41,28 @@ class DepartmentSerializer(serializers.ModelSerializer):
         
 
 class DoctorSerializers(serializers.ModelSerializer):
+    
+    departments = serializers.PrimaryKeyRelatedField(
+            many=True,
+            queryset=Department.objects.all(),
+            required=False,
+            write_only=True
+        )
+    
     department_names = serializers.SerializerMethodField()
+    
+    def get_department_names(self, obj):
+        return [
+            f"{d.name} - {d.hospital.name}"
+            for d in obj.departments.all()
+        ]
 
     class Meta:
         model = Doctor
         fields = ['id', 'user', 'full_name', 'email', 'phone',
                   'qualification', 'specialization', 'experience',
-                  'is_active', 'department_names']
-        read_only_fields = ['user']
+                  'is_active', 'department_names', 'departments']
+
 
     def get_department_names(self, obj):
         return [f"{d.name} - {d.hospital.name}" for d in obj.departments.all()]
@@ -71,3 +85,9 @@ class AppointmentSerializer(serializers.ModelSerializer):
         fields = ['id', 'patient', 'doctor', 'doctor_name',
                   'department', 'department_name', 'hospital_name',
                   'appointment_date', 'appointment_time', 'reason', 'status']
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Profile
+        fields = "__all__"

@@ -1,5 +1,5 @@
 from django.urls import path,include
-from .views import HospitalViewset,DepartmentViewset,register_user,logout_view,DoctorViewset,LoginView,PatientViewset,AppointmentViewset
+from .views import HospitalViewset,DepartmentViewset,register_user,logout_view,DoctorViewset,LoginView,PatientViewset,AppointmentViewset,ProfileCreationView
 from rest_framework.routers import DefaultRouter
 
 
@@ -10,6 +10,8 @@ router.register('departments', DepartmentViewset)
 router.register('doctors', DoctorViewset, basename='doctor')
 router.register('patients', PatientViewset, basename='patient')
 router.register('appointments',AppointmentViewset,basename='appointment')
+router.register('profiles',ProfileCreationView,basename='profile')
+
 urlpatterns = [
     path(
         'register/',

@@ -2,9 +2,9 @@ from rest_framework.decorators import api_view,permission_classes
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny,IsAuthenticated
-from core.serializers import UserSerializer,HospitalSerializers,DepartmentSerializer,DoctorSerializers,PatientSerializers,AppointmentSerializer
+from core.serializers import UserSerializer,HospitalSerializers,DepartmentSerializer,DoctorSerializers,PatientSerializers,AppointmentSerializer,ProfileSerializer
 from rest_framework import viewsets
-from .models import Hospital,Department,Doctor,Patient,Appointment
+from .models import Hospital,Department,Doctor,Patient,Appointment,Profile
 from core.permissions import IsAdminOrDoctorSelfEdit,IsAdminOrReadOnly , get_role
 from django.contrib.auth import authenticate
 from rest_framework.views import APIView
@@ -36,6 +36,13 @@ class LoginView(APIView):
             'role': get_role(user)
         })
 
+
+
+class ProfileCreationView(viewsets.ModelViewSet):
+    permission_classes = [IsAdminOrReadOnly]
+    queryset = Profile.objects.all()
+    serializer_class = ProfileSerializer
+    
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
